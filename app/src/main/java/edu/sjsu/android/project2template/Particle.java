@@ -8,6 +8,7 @@ public class Particle {
     // mPosX and mPosY are used to position the ball
     public float mPosX;
     public float mPosY;
+    private long mLastTime = 0L;
     private float mVelX;
     private float mVelY;
 
@@ -19,8 +20,14 @@ public class Particle {
      * @param timestamp timestamp of the sensor event
      */
     public void updatePosition(float x, float y, long timestamp) {
+        if (mLastTime == 0L) {
+            mLastTime = timestamp;
+            return; // no dt yet
+        }
+        // SensorEvent.timestamp is in nanoseconds → convert to seconds
         // change the divisor to change the speed of the ball
-        float dt = (System.nanoTime() - timestamp) / 150000000.0f;
+        float dt = (timestamp - mLastTime) / 150_000_000.0f;
+        mLastTime = timestamp;
         mVelX += -x * dt;
         mVelY += -y * dt;
         mPosX += mVelX * dt;

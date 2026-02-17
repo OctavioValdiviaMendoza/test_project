@@ -1,8 +1,15 @@
 package edu.sjsu.android.project2template;
 
+import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
+
+import android.content.Intent;
 import android.hardware.Sensor;
 import android.hardware.SensorManager;
+import android.net.Uri;
 import android.os.Bundle;
+import android.view.ViewGroup.LayoutParams;
+import android.widget.Button;
+import android.widget.FrameLayout;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -16,12 +23,42 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         /* TODO 1:
-        1) Initialize the SensorManager object and the Sensor object (type is accelerometer).
-        If the accelerometer doesn’t exist, toast a message and stop the method.
-        2) Initialize the MyView object by passing in “this” as Activity is a subclass of Context.
-        3) Set the content view to the MyView object.
+            Initialize the SensorManager object and the Sensor object (type is accelerometer).
+            If the accelerometer doesn’t exist, toast a message and stop the method.
          */
+
+        // Setup UI in MainActivity instead of in activity_main.xml
+        FrameLayout root = new FrameLayout(this);
+        /* TODO 3:
+            Initialize the MyView object by passing in “this” as Activity is a subclass of Context.
+            Call addView from root to add myView to the root.
+         */
+        root.addView(getButton());
+        setContentView(root);
     }
 
-    // TODO 2: Register and unregister the listener in appropriate Activity lifecycle methods
+    /* TODO 2:
+        Register and unregister the listener
+        in appropriate Activity lifecycle methods
+     */
+
+    private Button getButton() {
+        Button button = new Button(this);
+        // By default, the size will be match_parent,
+        // so need to set it to wrap_content when needed
+        LayoutParams buttonParams = new LayoutParams(WRAP_CONTENT, WRAP_CONTENT);
+        button.setLayoutParams(buttonParams);
+
+        /* TODO 4:
+        1) Set the button text as your name
+        2) Attach uninstall method to the button.
+         */
+        return button;
+    }
+
+    private void uninstall() {
+        Intent delete = new Intent(Intent.ACTION_DELETE,
+                Uri.parse("package:" + getPackageName()));
+        startActivity(delete);
+    }
 }
