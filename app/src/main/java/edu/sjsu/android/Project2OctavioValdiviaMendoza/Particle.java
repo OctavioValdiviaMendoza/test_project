@@ -1,4 +1,4 @@
-package edu.sjsu.android.project2template;
+package edu.sjsu.android.Project2OctavioValdiviaMendoza;
 
 /**
  * A particle object represents a basketball object with its position.

@@ -3,13 +3,13 @@ plugins {
 }
 
 android {
-    namespace = "edu.sjsu.android.project2template"
+    namespace = "edu.sjsu.android.Project2OctavioValdiviaMendoza"
     compileSdk {
         version = release(36)
     }
 
     defaultConfig {
-        applicationId = "edu.sjsu.android.project2template"
+        applicationId = "edu.sjsu.android.Project2OctavioValdiviaMendoza"
         minSdk = 24
         targetSdk = 36
         versionCode = 1

@@ -1,7 +1,8 @@
-package edu.sjsu.android.project2template;
+package edu.sjsu.android.Project2OctavioValdiviaMendoza;
 
 import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 
+import android.content.Context;
 import android.content.Intent;
 import android.hardware.Sensor;
 import android.hardware.SensorManager;
@@ -10,6 +11,7 @@ import android.os.Bundle;
 import android.view.ViewGroup.LayoutParams;
 import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -25,7 +27,14 @@ public class MainActivity extends AppCompatActivity {
         /* TODO 1:
             Initialize the SensorManager object and the Sensor object (type is accelerometer).
             If the accelerometer doesn’t exist, toast a message and stop the method.
+            DONEEEEEEE
          */
+        manager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
+        sensor = manager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
+        if (sensor == null){
+            Toast.makeText(this,"No accelerometer found!", Toast.LENGTH_SHORT).show();
+            return;
+        }
 
         // Setup UI in MainActivity instead of in activity_main.xml
         FrameLayout root = new FrameLayout(this);
@@ -40,8 +49,23 @@ public class MainActivity extends AppCompatActivity {
     /* TODO 2:
         Register and unregister the listener
         in appropriate Activity lifecycle methods
+        DONEEEE
      */
 
+    @Override
+    protected void onStart(){
+        super.onStart();
+        if(sensor != null) {
+            manager.registerListener(myView, sensor, SensorManager.SENSOR_DELAY_GAME);
+        }
+    }
+    @Override
+    protected void onStop(){
+        super.onStop();
+        if(sensor != null){
+            manager.unregisterListener(myView);
+        }
+    }
     private Button getButton() {
         Button button = new Button(this);
         // By default, the size will be match_parent,

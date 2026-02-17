@@ -1,4 +1,4 @@
-package edu.sjsu.android.project2template;
+package edu.sjsu.android.Project2OctavioValdiviaMendoza;
 
 import android.content.Context;
 import android.graphics.Bitmap;
