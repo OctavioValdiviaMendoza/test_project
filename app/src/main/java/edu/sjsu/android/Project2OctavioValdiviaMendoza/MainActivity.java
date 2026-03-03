@@ -8,12 +8,15 @@ import android.hardware.Sensor;
 import android.hardware.SensorManager;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
 import android.view.ViewGroup.LayoutParams;
 import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import edu.sjsu.android.Project2OctavioValdiviaMendoza.R;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -42,6 +45,8 @@ public class MainActivity extends AppCompatActivity {
             Initialize the MyView object by passing in “this” as Activity is a subclass of Context.
             Call addView from root to add myView to the root.
          */
+        myView = new MyView(this);  //before adding button add myview as background
+        root.addView(myView);
         root.addView(getButton());
         setContentView(root);
     }
@@ -73,10 +78,21 @@ public class MainActivity extends AppCompatActivity {
         LayoutParams buttonParams = new LayoutParams(WRAP_CONTENT, WRAP_CONTENT);
         button.setLayoutParams(buttonParams);
 
-        /* TODO 4:
-        1) Set the button text as your name
-        2) Attach uninstall method to the button.
-         */
+         //TODO 4:
+       // 1) Set the button text as your name
+
+        //2) Attach uninstall method to the button.
+
+
+        button.setText(R.string.my_name);
+        button.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                uninstall();
+            }
+        });
+
+
         return button;
     }
 
@@ -85,4 +101,6 @@ public class MainActivity extends AppCompatActivity {
                 Uri.parse("package:" + getPackageName()));
         startActivity(delete);
     }
+
+
 }
